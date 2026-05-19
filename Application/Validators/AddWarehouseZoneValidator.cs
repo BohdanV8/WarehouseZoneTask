@@ -21,6 +21,7 @@ namespace Application.Validators
 
             RuleFor(x => x.CreateWarehouseZoneDto.Name)
                 .NotEmpty();
+            RuleFor(x => x.CreateWarehouseZoneDto.WarehouseId).NotEmpty();
         }
     }
 }

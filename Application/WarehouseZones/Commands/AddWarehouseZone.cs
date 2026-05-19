@@ -22,6 +22,12 @@ namespace Application.WarehouseZones.Commands
         {
             public async Task<Result<string>> Handle(Command request, CancellationToken cancellationToken)
             {
+                bool warehouseExists = await appDbContext.Warehouses.AnyAsync(w => w.Id == request.CreateWarehouseZoneDto.WarehouseId, cancellationToken);
+                if (!warehouseExists)
+                {
+                    return Result<string>.Failure("Warehouse not found", 404);
+                }
+
                 bool codeExists = await appDbContext.WarehouseZones.AnyAsync(z => z.Code == request.CreateWarehouseZoneDto.Code, cancellationToken);
 
                 if (codeExists)

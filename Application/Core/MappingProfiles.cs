@@ -11,6 +11,8 @@ namespace Application.Core
         public MappingProfiles() { 
             CreateMap<WarehouseZoneDto, WarehouseZone>();
             CreateMap<WarehouseZone, WarehouseZoneDto>();
+            CreateMap<WarehouseDto, Warehouse>();
+            CreateMap<Warehouse, WarehouseDto>();
         }
     }
 }

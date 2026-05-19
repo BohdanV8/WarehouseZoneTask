@@ -8,7 +8,8 @@ namespace Infrastructure
 {
     public class AppDbContext : DbContext
     {
-        public required DbSet<WarehouseZone> WarehouseZones { get; set; }
+        public DbSet<WarehouseZone> WarehouseZones { get; set; }
+        public DbSet<Warehouse> Warehouses { get; set; }
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
@@ -19,6 +20,11 @@ namespace Infrastructure
             modelBuilder.Entity<WarehouseZone>()
                 .HasIndex(z => z.Code)
                 .IsUnique();
+            modelBuilder.Entity<Warehouse>()
+            .HasMany(w => w.Zones)
+            .WithOne(z => z.Warehouse)
+            .HasForeignKey(z => z.WarehouseId)
+            .OnDelete(DeleteBehavior.Cascade);
             modelBuilder.Entity<WarehouseZone>(entity =>
             {
                 entity.HasKey(e => e.Id);

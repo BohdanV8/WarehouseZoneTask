@@ -2,6 +2,7 @@ using API.Middlewares;
 using Application.Core;
 using FluentValidation;
 using Infrastructure;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,11 @@ builder.Services.AddMediatR(cfg => {
 });
 
 builder.Services.AddValidatorsFromAssembly(typeof(Application.Validators.AddWarehouseZoneValidator).Assembly);
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddMaps(typeof(MappingProfiles).Assembly);
+});
+builder.Services.AddControllers();
 var app = builder.Build();
 app.UseMiddleware<ExceptionMiddleware>();
 
@@ -26,7 +32,10 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
+using var scope = app.Services.CreateScope();
+var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+await context.Database.MigrateAsync();
+await DBInitializer.seedData(context);
 app.UseHttpsRedirection();
-
+app.MapControllers();
 app.Run();

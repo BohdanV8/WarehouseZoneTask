@@ -7,15 +7,27 @@ namespace Infrastructure
     {
         public static async Task seedData(AppDbContext context)
         {
-            if (context.WarehouseZones.Any()) return;
+            if (context.Warehouses.Any()) return;
+            Faker<Warehouse> warehouseFaker = new Faker<Warehouse>()
+                .RuleFor(a => a.Id, f => Guid.NewGuid())
+                .RuleFor(a => a.Name, f => f.Company.CompanyName())
+                .RuleFor(a => a.Address, f => f.Address.FullAddress())
+                .RuleFor(a => a.CreatedAt, f => f.Date.Past())
+                .RuleFor(a => a.UpdatedAt, f => f.Date.Recent());
+
+            List<Warehouse> warehouses = warehouseFaker.Generate(10);
+            await context.Warehouses.AddRangeAsync(warehouses);
+            Guid[] warehouseIds = warehouses.Select(w => w.Id).ToArray();
             Faker<WarehouseZone> warehouseZoneFaker = new Faker<WarehouseZone>()
+                .RuleFor(a => a.Id, f => Guid.NewGuid())
                 .RuleFor(a => a.Name, f => f.Lorem.Sentence(3).TrimEnd('.'))
-                .RuleFor(a => a.Code, f => f.Random.AlphaNumeric(10).ToUpper())
+                .RuleFor(a => a.Code, f => $"ZONE-{f.Random.Number(100, 999)}")
                 .RuleFor(a => a.Description, f => f.Lorem.Paragraph())
                 .RuleFor(a => a.Capacity, f => f.Random.Int(1, 100))
                 .RuleFor(a => a.IsActive, f => f.Random.Bool())
                 .RuleFor(a => a.CreatedAt, f => f.Date.Past())
-                .RuleFor(a => a.UpdatedAt, f => f.Date.Recent());
+                .RuleFor(a => a.UpdatedAt, f => f.Date.Recent())
+                .RuleFor(a => a.WarehouseId, f => f.PickRandom(warehouseIds));
 
             List<WarehouseZone> warehouseZones = warehouseZoneFaker.Generate(100);
           

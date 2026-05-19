@@ -14,6 +14,8 @@ namespace Domain
         public bool IsActive { get; set; } = false;
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
+        public Guid WarehouseId { get; set; }
+        public Warehouse Warehouse { get; set; }
 
         private int _capacity;
     }

@@ -10,5 +10,6 @@ namespace Application.WarehouseZones.DTOs
         public required string Name { get; set; }
         public string? Description { get; set; }
         public required int Capacity {  get; set; }
+        public required Guid WarehouseId { get; set; }
     }
 }

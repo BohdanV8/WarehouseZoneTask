@@ -44,5 +44,12 @@ namespace API.Controllers
             Result<Unit> result = await Mediator.Send(new ActiveToggle.Command(id, false));
             return HandleResult(result);
         }
+        [HttpGet]
+        public async Task<ActionResult<Result<PageList<WarehouseZoneDto>>>> GetActivities([FromQuery] ZoneParams zoneParams)
+        {
+            Result<PageList<WarehouseZoneDto>> result = await Mediator.Send(new GetZonesList.Query(zoneParams));
+            Console.WriteLine("Get activities: " + result);
+            return HandleResult(result);
+        }
     }
 }
