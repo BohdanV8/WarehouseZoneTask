@@ -14,17 +14,17 @@ namespace Application.Warehouses.Queries
 {
     public class GetWarehouses
     {
-        public class Query: IRequest<Result<WarehouseDto[]>>
+        public class Query: IRequest<Result<GetWarehouseDto[]>>
         {
             
         }
 
-        public class Handler(AppDbContext appDbContext, IMapper mapper) : IRequestHandler<Query, Result<WarehouseDto[]>>
+        public class Handler(AppDbContext appDbContext, IMapper mapper) : IRequestHandler<Query, Result<GetWarehouseDto[]>>
         {
-            public async Task<Result<WarehouseDto[]>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Result<GetWarehouseDto[]>> Handle(Query request, CancellationToken cancellationToken)
             {
-                WarehouseDto[] warehouses = await appDbContext.Warehouses.ProjectTo<WarehouseDto>(mapper.ConfigurationProvider).ToArrayAsync(cancellationToken);
-                return Result<WarehouseDto[]>.Success(warehouses);
+                GetWarehouseDto[] warehouses = await appDbContext.Warehouses.ProjectTo<GetWarehouseDto>(mapper.ConfigurationProvider).ToArrayAsync(cancellationToken);
+                return Result<GetWarehouseDto[]>.Success(warehouses);
             }
         }
     }

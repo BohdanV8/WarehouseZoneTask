@@ -12,9 +12,6 @@ namespace Application.Validators
         {
             RuleFor(x => x.WarehouseZoneDto.Capacity)
                 .GreaterThan(0).WithMessage("Capacity must be greater than 0.");
-
-            RuleFor(x => x.WarehouseZoneDto.Name)
-                .NotEmpty();
         }
     }
 }

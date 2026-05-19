@@ -12,9 +12,9 @@ namespace Application.Warehouses.Commands
 {
     public class CreateWarehouse
     {
-        public class Command(WarehouseDto warehouse) : IRequest<Result<string>>
+        public class Command(CreateWarehouseDto warehouse) : IRequest<Result<string>>
         {
-            public WarehouseDto Warehouse { get; set; } = warehouse;
+            public CreateWarehouseDto Warehouse { get; set; } = warehouse;
         }
 
         public class Handler(AppDbContext _appDbContext, IMapper _mapper) : IRequestHandler<Command, Result<string>>

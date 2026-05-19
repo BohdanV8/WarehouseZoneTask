@@ -57,9 +57,8 @@ namespace Application.Tests
             var result = await handler.Handle(command, CancellationToken.None);
 
             Assert.True(result.isSuccess);
-            Assert.NotNull(result.Value); // Має повернути ID у вигляді рядка
+            Assert.NotNull(result.Value);
 
-            // Перевіряємо, чи дійсно зона збереглася в базі
             var zoneInDb = await dbContext.WarehouseZones.FirstOrDefaultAsync(z => z.Code == "ZONE-A");
             Assert.NotNull(zoneInDb);
             Assert.Equal("Main Storage", zoneInDb.Name);
@@ -69,7 +68,6 @@ namespace Application.Tests
         [Fact]
         public async Task Handle_Should_ReturnFailure_When_CodeAlreadyExists()
         {
-            // 1. ARRANGE (Підготовка)
             var dbContext = GetInMemoryDbContext();
 
             var warehouse = new Warehouse
@@ -82,7 +80,6 @@ namespace Application.Tests
             };
             dbContext.Warehouses.Add(warehouse);
             await dbContext.SaveChangesAsync();
-            // Штучно додаємо зону в базу, щоб зімітувати конфлікт кодів
             dbContext.WarehouseZones.Add(new WarehouseZone
             {
                 Id = warehouse.Id,
@@ -98,15 +95,12 @@ namespace Application.Tests
             var mapper = GetMapper();
             var handler = new AddWarehouseZone.Handler(dbContext, mapper);
 
-            // Намагаємося створити НОВУ зону з ТИМ САМИМ кодом "ZONE-A"
             var dto = new WarehouseZoneDto { Code = "ZONE-A", Name = "New Storage", Capacity = 200, WarehouseId = warehouse.Id };
             var command = new AddWarehouseZone.Command(dto);
 
-            // 2. ACT (Дія)
             var result = await handler.Handle(command, CancellationToken.None);
 
-            // 3. ASSERT (Перевірка)
-            Assert.False(result.isSuccess); // Має бути помилка
+            Assert.False(result.isSuccess);
             Assert.Equal("Zone with this code already exists", result.Error);
         }
     }

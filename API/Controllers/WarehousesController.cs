@@ -16,7 +16,7 @@ namespace API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> CreateWarehouse([FromBody] WarehouseDto warehouseDto)
+        public async Task<ActionResult> CreateWarehouse([FromBody] CreateWarehouseDto warehouseDto)
         {
             var result = await Mediator.Send(new CreateWarehouse.Command(warehouseDto));
             return HandleResult(result);

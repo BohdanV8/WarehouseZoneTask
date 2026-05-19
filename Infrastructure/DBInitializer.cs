@@ -7,6 +7,7 @@ namespace Infrastructure
     {
         public static async Task seedData(AppDbContext context)
         {
+            int codeCounter = 1;
             if (context.Warehouses.Any()) return;
             Faker<Warehouse> warehouseFaker = new Faker<Warehouse>()
                 .RuleFor(a => a.Id, f => Guid.NewGuid())
@@ -21,7 +22,7 @@ namespace Infrastructure
             Faker<WarehouseZone> warehouseZoneFaker = new Faker<WarehouseZone>()
                 .RuleFor(a => a.Id, f => Guid.NewGuid())
                 .RuleFor(a => a.Name, f => f.Lorem.Sentence(3).TrimEnd('.'))
-                .RuleFor(a => a.Code, f => $"ZONE-{f.Random.Number(100, 999)}")
+                .RuleFor(a => a.Code, f => $"ZONE-{codeCounter++:D3}")
                 .RuleFor(a => a.Description, f => f.Lorem.Paragraph())
                 .RuleFor(a => a.Capacity, f => f.Random.Int(1, 100))
                 .RuleFor(a => a.IsActive, f => f.Random.Bool())

@@ -12,8 +12,8 @@ namespace Application.WarehouseZones.Commands
         public class Command : IRequest<Result<string>>
         {
             public Guid Id { get; set; }
-            public WarehouseZoneDto WarehouseZoneDto { get; set; }
-            public Command(Guid id, WarehouseZoneDto warehouseZoneDto)
+            public UpdateWarehouseZoneDto WarehouseZoneDto { get; set; }
+            public Command(Guid id, UpdateWarehouseZoneDto warehouseZoneDto)
             {
                 Id = id;
                 WarehouseZoneDto = warehouseZoneDto;
@@ -29,9 +29,7 @@ namespace Application.WarehouseZones.Commands
                 {
                     return Result<string>.Failure("Warehouse zone not found", 404);
                 }
-                string originalCode = warehouseZone.Code;
                 mapper.Map(request.WarehouseZoneDto, warehouseZone);
-                warehouseZone.Code = originalCode;
                 warehouseZone.UpdatedAt = DateTime.UtcNow;
                 bool result = await appDbContext.SaveChangesAsync(cancellationToken) > 0;
                 if (!result)

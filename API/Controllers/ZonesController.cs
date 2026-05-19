@@ -19,7 +19,7 @@ namespace API.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult<Result<string>>> UpdateZone(Guid id, [FromBody] WarehouseZoneDto warehouseZoneDto)
+        public async Task<ActionResult<Result<string>>> UpdateZone(Guid id, [FromBody] UpdateWarehouseZoneDto warehouseZoneDto)
         {
             Result<string> result = await Mediator.Send(new UpdateZone.Command(id, warehouseZoneDto));
             return HandleResult(result);
